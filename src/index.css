@@ -1,0 +1,995 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* M3 baseline light scheme (seed #6750A4) */
+    --md-sys-color-primary: #6750a4;
+    --md-sys-color-on-primary: #ffffff;
+    --md-sys-color-primary-container: #eaddff;
+    --md-sys-color-on-primary-container: #21005d;
+    --md-sys-color-secondary: #625b71;
+    --md-sys-color-on-secondary: #ffffff;
+    --md-sys-color-secondary-container: #e8def8;
+    --md-sys-color-on-secondary-container: #1d192b;
+    --md-sys-color-tertiary: #7d5260;
+    --md-sys-color-on-tertiary: #ffffff;
+    --md-sys-color-tertiary-container: #ffd8e4;
+    --md-sys-color-on-tertiary-container: #31111d;
+    --md-sys-color-error: #b3261e;
+    --md-sys-color-on-error: #ffffff;
+    --md-sys-color-error-container: #f9dedc;
+    --md-sys-color-on-error-container: #410e0b;
+    --md-sys-color-surface: #fef7ff;
+    --md-sys-color-on-surface: #1d1b20;
+    --md-sys-color-on-surface-variant: #49454f;
+    --md-sys-color-surface-container-lowest: #ffffff;
+    --md-sys-color-surface-container-low: #f7f2fa;
+    --md-sys-color-surface-container: #f3edf7;
+    --md-sys-color-surface-container-high: #ece6f0;
+    --md-sys-color-surface-container-highest: #e6e0e9;
+    --md-sys-color-outline: #79747e;
+    --md-sys-color-outline-variant: #cac4d0;
+
+    --md-sys-shape-corner-small: 8px;
+    --md-sys-shape-corner-medium: 12px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-full: 9999px;
+
+    --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --md-sys-motion-duration-medium4: 400ms;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply antialiased;
+    font-family: 'Roboto', system-ui, sans-serif;
+    color: var(--md-sys-color-on-surface);
+    margin: 0;
+    min-height: 100dvh;
+    background: #1a1a2e;
+    overflow: hidden;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+@layer components {
+  /* Typography scale */
+  .md-headline-small {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .md-title-small {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.00625rem;
+  }
+
+  .md-label-large {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.00625rem;
+  }
+
+  .md-label-medium {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.03125rem;
+  }
+
+  .md-body-large {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.03125rem;
+  }
+
+  .md-body-medium {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.015625rem;
+  }
+
+  .md-body-small {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.025rem;
+  }
+
+  .text-md-primary { color: var(--md-sys-color-primary); }
+  .text-md-on-surface { color: var(--md-sys-color-on-surface); }
+  .text-md-on-surface-variant { color: var(--md-sys-color-on-surface-variant); }
+  .text-md-on-primary-container { color: var(--md-sys-color-on-primary-container); }
+  .bg-md-primary-container { background-color: var(--md-sys-color-primary-container); }
+
+  /* Desktop preview frame; full-screen on real devices */
+  .app-stage {
+    @apply flex min-h-dvh w-full items-center justify-center;
+    background: radial-gradient(ellipse at 50% 0%, #2d3748 0%, #1a1a2e 70%);
+  }
+
+  .app-device {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 390px;
+    height: 100dvh;
+    max-height: 844px;
+    overflow: hidden;
+    background: #f0fdf4;
+    isolation: isolate;
+    box-shadow:
+      0 0 0 11px #1c1c1e,
+      0 0 0 13px #3a3a3c,
+      0 24px 80px rgba(0, 0, 0, 0.55);
+    border-radius: 44px;
+  }
+
+  @media (max-width: 430px) {
+    .app-stage {
+      background: #f0fdf4;
+    }
+
+    .app-device {
+      max-width: none;
+      max-height: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+
+  .status-bar {
+    @apply flex shrink-0 items-center justify-between px-6;
+    height: 47px;
+    padding-top: env(safe-area-inset-top, 12px);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .app-main {
+    @apply flex-1 overflow-x-hidden overflow-y-auto overscroll-contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* M3 Navigation Bar — 80dp, surface-container, level 2 */
+  .md-navigation-bar {
+    flex-shrink: 0;
+    background: var(--md-sys-color-surface-container);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .md-navigation-bar__inner {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    height: 80px;
+    padding: 0 8px;
+  }
+
+  .md-navigation-tab {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 64px;
+    min-height: 48px;
+    padding: 6px 12px 10px;
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    transition: color var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized);
+  }
+
+  .md-navigation-tab__indicator {
+    position: absolute;
+    top: 6px;
+    width: 64px;
+    height: 32px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: transparent;
+    transition: background var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized);
+  }
+
+  .md-navigation-tab__icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .md-navigation-tab__label {
+    position: relative;
+    z-index: 1;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.03125rem;
+  }
+
+  .md-navigation-tab--active {
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .md-navigation-tab--active .md-navigation-tab__indicator {
+    background: var(--md-sys-color-secondary-container);
+  }
+
+  .md-navigation-tab:active {
+    transform: scale(0.96);
+  }
+
+  /* M3 filled button — primary action */
+  .md-filled-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 24px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.00625rem;
+    text-decoration: none;
+    transition:
+      filter 200ms var(--md-sys-motion-easing-emphasized),
+      transform 200ms var(--md-sys-motion-easing-emphasized);
+  }
+
+  .md-filled-button--large {
+    min-height: 56px;
+    padding: 16px 24px;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .md-filled-button:active {
+    transform: scale(0.98);
+    filter: brightness(0.92);
+  }
+
+  /* Phase 3 fridge status strip */
+  .md-fridge-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container-high);
+    border: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .md-fridge-status-bar--alert {
+    background: var(--md-sys-color-error-container);
+    border-color: color-mix(in srgb, var(--md-sys-color-error) 24%, transparent);
+  }
+
+  .md-fridge-status-bar--alert .md-fridge-status-bar__icon {
+    background: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
+  }
+
+  .md-fridge-status-bar--alert .md-fridge-status-bar__label,
+  .md-fridge-status-bar--alert .md-fridge-status-bar__message {
+    color: var(--md-sys-color-on-error-container);
+  }
+
+  .md-fridge-status-bar__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    flex-shrink: 0;
+  }
+
+  .md-fridge-status-bar__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .md-fridge-status-bar__label {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.03125rem;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .md-fridge-status-bar__message {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  /* Phase entry grid — single column inside 390px app shell (no viewport breakpoints) */
+  .phase-entry-grid__heading {
+    margin-bottom: 12px;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .phase-entry-grid__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .phase-entry-grid__item {
+    min-width: 0;
+  }
+
+  .phase-entry-card {
+    position: relative;
+    display: block;
+    padding: 16px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+      background var(--md-sys-motion-duration-medium4) var(--md-sys-motion-easing-emphasized),
+      transform 200ms var(--md-sys-motion-easing-emphasized);
+  }
+
+  .phase-entry-card:active {
+    transform: scale(0.98);
+    background: var(--md-sys-color-surface-container);
+  }
+
+  .phase-entry-card__chip {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-sys-color-tertiary-container);
+    color: var(--md-sys-color-on-tertiary-container);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.03125rem;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .phase-entry-card__body {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    /* Reserve top-right corner for the chip */
+    padding-right: 72px;
+    min-width: 0;
+  }
+
+  .phase-entry-card__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+
+  .phase-entry-card__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .phase-entry-card__title {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.00625rem;
+    color: var(--md-sys-color-on-surface);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .phase-entry-card__subtitle {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.025rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .md-surface-card {
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container-low);
+    border: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .app-modal-overlay {
+    @apply absolute inset-0 z-50 flex items-end justify-center;
+  }
+
+  .app-modal-sheet {
+    @apply relative z-10 w-full p-6;
+    border-radius: var(--md-sys-shape-corner-extra-large, 28px) var(--md-sys-shape-corner-extra-large, 28px) 0 0;
+    background: var(--md-sys-color-surface-container-lowest);
+    padding-bottom: max(24px, env(safe-area-inset-bottom, 24px));
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  #app-modal-root {
+    @apply pointer-events-none absolute inset-0 z-50;
+  }
+
+  #app-modal-root .app-modal-overlay {
+    @apply pointer-events-auto;
+  }
+
+  .home-indicator {
+    @apply mx-auto mb-1.5 mt-0.5 shrink-0 rounded-full;
+    width: 134px;
+    height: 5px;
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) 20%, transparent);
+  }
+
+  @media (max-width: 430px) {
+    .home-indicator {
+      margin-bottom: max(8px, env(safe-area-inset-bottom, 8px));
+    }
+  }
+
+  .page-container {
+    @apply w-full px-5 pb-28 pt-2;
+  }
+
+  .app-bottom-nav {
+    @apply absolute bottom-0 left-0 right-0 z-40 border-t border-fresh-100/80 bg-white/95 backdrop-blur-xl;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .app-bottom-nav-inner {
+    @apply flex items-center justify-around px-1 py-2;
+  }
+
+  /* M3 Elevated Card — level 1 shadow */
+  .md-elevated-card {
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-surface-container-low);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.08),
+      0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  /* ── Phase 5: Cooking Mode (high-contrast immersive) ── */
+  .cooking-mode {
+    --cooking-surface: #0f0d13;
+    --cooking-surface-container: #211f26;
+    --cooking-on-surface: #ffffff;
+    --cooking-on-surface-variant: #cac4d0;
+    --cooking-primary: #d0bcff;
+    --cooking-on-primary: #381e72;
+    --cooking-error: #f2b8b5;
+    --cooking-error-container: #8c1d18;
+    --cooking-error-on: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 390px;
+    height: 100dvh;
+    max-height: 844px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--cooking-surface);
+    color: var(--cooking-on-surface);
+  }
+
+  @media (max-width: 430px) {
+    .cooking-mode {
+      max-width: none;
+      max-height: none;
+    }
+  }
+
+  .text-cooking-on-surface { color: var(--cooking-on-surface); }
+  .text-cooking-on-surface-variant { color: var(--cooking-on-surface-variant); }
+  .text-cooking-primary { color: var(--cooking-primary); }
+
+  /* M3 Display Medium — 36sp / 44 line */
+  .cooking-display-medium {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* M3 Headline Large — 32sp / 40 line */
+  .cooking-headline-large {
+    font-size: 2rem;
+    line-height: 2.5rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .cooking-mode__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: max(12px, env(safe-area-inset-top, 12px)) 16px 12px;
+    background: var(--cooking-surface-container);
+    border-bottom: 1px solid color-mix(in srgb, var(--cooking-on-surface) 12%, transparent);
+  }
+
+  .cooking-mode__exit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 12px;
+    border: none;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: color-mix(in srgb, var(--cooking-on-surface) 8%, transparent);
+    color: var(--cooking-on-surface);
+    cursor: pointer;
+  }
+
+  .cooking-mode__title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .cooking-mode__scroll {
+    flex: 1;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .cooking-step-panel {
+    padding: 24px;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--cooking-surface-container);
+    border: 1px solid color-mix(in srgb, var(--cooking-on-surface) 10%, transparent);
+  }
+
+  .cooking-step-panel__progress-header {
+    margin-bottom: 20px;
+  }
+
+  .cooking-overall-progress {
+    margin-top: 8px;
+    height: 6px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: color-mix(in srgb, var(--cooking-on-surface) 12%, transparent);
+    overflow: hidden;
+  }
+
+  .cooking-overall-progress__fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--cooking-primary);
+    transition: width 400ms var(--md-sys-motion-easing-emphasized);
+  }
+
+  .cooking-step-panel__instruction {
+    color: var(--cooking-on-surface);
+    margin-bottom: 24px;
+  }
+
+  .cooking-step-timer {
+    padding: 24px;
+    margin-bottom: 24px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: color-mix(in srgb, var(--cooking-primary) 12%, var(--cooking-surface));
+    border: 1px solid color-mix(in srgb, var(--cooking-primary) 30%, transparent);
+  }
+
+  .cooking-step-timer__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .cooking-linear-progress {
+    height: 8px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: color-mix(in srgb, var(--cooking-on-surface) 16%, transparent);
+    overflow: hidden;
+  }
+
+  .cooking-linear-progress--compact {
+    height: 4px;
+  }
+
+  .cooking-linear-progress__bar {
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: var(--cooking-primary);
+    transform-origin: left center;
+    transition: transform 1s linear;
+  }
+
+  .cooking-linear-progress__bar--secondary {
+    background: var(--md-sys-color-tertiary);
+  }
+
+  .cooking-step-panel__nav {
+    display: flex;
+    gap: 12px;
+  }
+
+  .cooking-nav-button {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 24px;
+    border: 1px solid color-mix(in srgb, var(--cooking-on-surface) 20%, transparent);
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: color-mix(in srgb, var(--cooking-on-surface) 6%, transparent);
+    color: var(--cooking-on-surface);
+    cursor: pointer;
+    transition: transform 150ms ease, background 150ms ease;
+  }
+
+  .cooking-nav-button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .cooking-nav-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .cooking-nav-button--primary {
+    background: var(--cooking-primary);
+    color: var(--cooking-on-primary);
+    border-color: transparent;
+    font-weight: 500;
+  }
+
+  .cooking-viewfinder {
+    position: relative;
+    border-radius: var(--md-sys-shape-corner-medium);
+    overflow: hidden;
+    border: 2px solid color-mix(in srgb, var(--cooking-primary) 40%, transparent);
+    min-height: 160px;
+  }
+
+  .cooking-viewfinder__feed {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    padding: 24px;
+    background:
+      linear-gradient(135deg, #1a1a2e 0%, #2b2930 50%, #1a1a2e 100%);
+  }
+
+  .cooking-viewfinder__grid {
+    position: absolute;
+    inset: 16px;
+    border: 1px dashed color-mix(in srgb, var(--cooking-on-surface) 25%, transparent);
+    border-radius: var(--md-sys-shape-corner-small);
+    pointer-events: none;
+  }
+
+  .cooking-viewfinder__grid::before,
+  .cooking-viewfinder__grid::after {
+    content: '';
+    position: absolute;
+    background: color-mix(in srgb, var(--cooking-on-surface) 15%, transparent);
+  }
+
+  .cooking-viewfinder__grid::before {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .cooking-viewfinder__grid::after {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transform: translateX(-50%);
+  }
+
+  .cooking-viewfinder__scan {
+    color: var(--cooking-primary);
+    opacity: 0.7;
+    animation: scan-pulse 2s ease-in-out infinite;
+  }
+
+  .cooking-viewfinder__hint {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    color: var(--cooking-on-surface-variant);
+    text-align: center;
+  }
+
+  .cooking-viewfinder__badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--cooking-error-container);
+    color: var(--cooking-error-on);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .cooking-appliance-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: var(--cooking-surface-container);
+    border: 1px solid color-mix(in srgb, var(--cooking-on-surface) 8%, transparent);
+  }
+
+  .cooking-appliance-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 8px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background: color-mix(in srgb, var(--cooking-primary) 20%, transparent);
+    color: var(--cooking-primary);
+  }
+
+  .cooking-appliance-card__status {
+    margin-top: 8px;
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: color-mix(in srgb, var(--cooking-on-surface) 10%, transparent);
+    color: var(--cooking-on-surface-variant);
+  }
+
+  .cooking-appliance-card__status--active {
+    background: color-mix(in srgb, var(--cooking-primary) 25%, transparent);
+    color: var(--cooking-primary);
+  }
+
+  .cooking-voice-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cooking-voice-bar__companion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 24px;
+    border: none;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .cooking-voice-bar__companion:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+
+  .cooking-voice-bar__companion:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .cooking-voice-bar__mic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    align-self: center;
+    min-width: 80px;
+    min-height: 80px;
+    padding: 24px;
+    border: 2px solid color-mix(in srgb, var(--cooking-primary) 50%, transparent);
+    border-radius: var(--md-sys-shape-corner-full);
+    background: color-mix(in srgb, var(--cooking-primary) 15%, var(--cooking-surface));
+    color: var(--cooking-primary);
+    cursor: pointer;
+  }
+
+  .cooking-voice-bar__mic--active {
+    background: var(--cooking-primary);
+    color: var(--cooking-on-primary);
+    animation: mic-pulse 1s ease-in-out infinite;
+  }
+
+  .cooking-voice-bar__feedback {
+    padding: 24px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    background: var(--cooking-surface-container);
+    border: 1px solid color-mix(in srgb, var(--cooking-primary) 25%, transparent);
+  }
+
+  .cooking-vision-warning {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.85);
+    animation: vision-flash-in 200ms ease-out;
+  }
+
+  .cooking-vision-warning__pulse {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(242, 184, 181, 0.08) 20px,
+      rgba(242, 184, 181, 0.08) 40px
+    );
+    animation: vision-pulse 600ms ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .cooking-vision-warning__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 360px;
+    padding: 32px 24px;
+    border-radius: var(--md-sys-shape-corner-large);
+    background: var(--cooking-error-container);
+    color: var(--cooking-error-on);
+    text-align: center;
+    border: 3px solid var(--cooking-error);
+    box-shadow: 0 0 40px rgba(242, 184, 181, 0.5);
+  }
+
+  .cooking-vision-warning__content .cooking-display-medium {
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .cooking-vision-warning__dismiss {
+    margin-top: 8px;
+    min-height: 48px;
+    min-width: 160px;
+    padding: 12px 24px;
+    border: 2px solid #ffffff;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+  }
+
+  .cooking-mode--finished {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cooking-finish-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .cooking-finish-screen__cta {
+    margin-top: 16px;
+    max-width: 280px;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+@keyframes scan-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cooking-primary) 40%, transparent); }
+  50% { box-shadow: 0 0 0 12px transparent; }
+}
+
+@keyframes vision-flash-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes vision-pulse {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}

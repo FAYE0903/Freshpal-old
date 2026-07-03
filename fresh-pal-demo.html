@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Pal · 双端协同演示 Demo</title>
+  <style>
+    :root {
+      --green-50: #f0fdf4;
+      --green-100: #dcfce7;
+      --green-200: #bbf7d0;
+      --green-400: #4ade80;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --green-800: #166534;
+      --green-900: #14532d;
+      --red-500: #ef4444;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --amber-400: #fbbf24;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-400: #9ca3af;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --shadow: 0 4px 24px rgba(22, 101, 52, 0.12);
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #a7f3d0 100%);
+      min-height: 100vh;
+      color: var(--gray-800);
+      overflow-x: hidden;
+    }
+
+    /* ===== Top Control Bar ===== */
+    .demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: rgba(20, 83, 45, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .demo-bar h1 {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      margin-right: 16px;
+      white-space: nowrap;
+    }
+    .demo-bar h1 span { color: var(--green-400); }
+    .stage-badge {
+      background: var(--green-600);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .demo-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .demo-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .demo-btn:active { transform: translateY(0); }
+    .demo-btn-primary { background: var(--green-400); color: var(--green-900); }
+    .demo-btn-warn { background: var(--amber-400); color: var(--gray-800); }
+    .demo-btn-danger { background: var(--red-500); color: #fff; }
+    .demo-btn-ghost {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .demo-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255,255,255,0.25);
+      margin: 0 4px;
+    }
+
+    /* ===== Main Layout ===== */
+    .main-layout {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 48px;
+      padding: 32px 24px 48px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ===== Device Shells ===== */
+    .device-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .device-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-800);
+      letter-spacing: 0.5px;
+    }
+
+    /* Phone Shell */
+    .phone-shell {
+      width: 320px;
+      height: 680px;
+      background: #111;
+      border-radius: 40px;
+      padding: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 0 0 2px #333;
+      position: relative;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 28px;
+      background: #111;
+      border-radius: 0 0 16px 16px;
+      z-index: 10;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: var(--gray-50);
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Tablet Shell */
+    .tablet-shell {
+      width: 720px;
+      height: 520px;
+      background: #222;
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.25), inset 0 0 0 2px #444;
+      position: relative;
+    }
+    .tablet-camera {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      background: #555;
+      border-radius: 50%;
+      z-index: 10;
+    }
+    .tablet-screen {
+      width: 100%;
+      height: 100%;
+      background: var(--gray-50);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ===== Status Bar (Phone) ===== */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 20px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-800);
+      background: var(--green-50);
+    }
+    .status-icons { display: flex; gap: 6px; align-items: center; }
+    .status-icons span { font-size: 11px; }
+
+    /* ===== App Content Areas ===== */
+    .app-content, .tablet-content {
+      height: calc(100% - 52px);
+      overflow-y: auto;
+      position: relative;
+      transition: var(--transition);
+    }
+    .tablet-content { height: 100%; }
+
+    /* ===== Phone Home ===== */
+    .phone-header {
+      padding: 16px 20px;
+      background: linear-gradient(180deg, var(--green-50) 0%, var(--gray-50) 100%);
+    }
+    .phone-header h2 {
+      font-size: 22px;
+      color: var(--green-800);
+      margin-bottom: 4px;
+    }
+    .phone-header p { font-size: 13px; color: var(--gray-600); }
+
+    .recipe-card {
+      margin: 16px 20px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--green-100);
+    }
+    .recipe-card .tag {
+      display: inline-block;
+      background: var(--green-100);
+      color: var(--green-700);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .recipe-card h3 { font-size: 18px; color: var(--green-900); margin-bottom: 6px; }
+    .recipe-card .meta { font-size: 12px; color: var(--gray-400); margin-bottom: 16px; }
+
+    .btn-main {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--green-500), var(--green-600));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+    }
+    .btn-main:hover { transform: scale(1.02); box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45); }
+    .btn-main:active { transform: scale(0.98); }
+    .btn-main:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-secondary {
+      width: 100%;
+      padding: 12px;
+      background: #fff;
+      color: var(--green-700);
+      border: 2px solid var(--green-200);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.25s;
+    }
+    .btn-secondary:hover { background: var(--green-50); }
+
+    .prep-summary-phone {
+      margin: 0 20px 20px;
+      padding: 16px;
+      background: var(--green-50);
+      border-radius: 12px;
+      border: 1px dashed var(--green-300, var(--green-200));
+      font-size: 13px;
+      color: var(--green-800);
+      display: none;
+      animation: fadeSlideIn 0.4s ease;
+    }
+    .prep-summary-phone.show { display: block; }
+
+    /* ===== Tablet Home ===== */
+    .tablet-header {
+      padding: 20px 28px;
+      background: linear-gradient(135deg, var(--green-600), var(--green-700));
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tablet-header h2 { font-size: 20px; }
+    .tablet-header .time { font-size: 14px; opacity: 0.85; }
+
+    .tablet-body {
+      padding: 24px 28px;
+      height: calc(100% - 68px);
+      overflow-y: auto;
+      transition: var(--transition);
+    }
+
+    .welcome-panel {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .welcome-panel .icon { font-size: 48px; margin-bottom: 16px; }
+    .welcome-panel h3 { font-size: 22px; color: var(--green-800); margin-bottom: 8px; }
+    .welcome-panel p { color: var(--gray-600); font-size: 14px; margin-bottom: 24px; }
+
+    /* Prep Board */
+    .prep-board {
+      display: none;
+      animation: fadeSlideIn 0.5s ease;
+    }
+    .prep-board.show { display: block; }
+    .prep-board h3 {
+      font-size: 18px;
+      color: var(--green-800);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .prep-board h3::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: var(--green-500);
+      border-radius: 2px;
+    }
+    .prep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .prep-section {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px solid transparent;
+      transition: all 0.4s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .prep-section.highlight {
+      border-color: var(--green-400);
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.2), var(--shadow);
+      transform: scale(1.02);
+    }
+    .prep-section h4 {
+      font-size: 13px;
+      color: var(--green-700);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .prep-section ul { list-style: none; }
+    .prep-section li {
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--gray-100);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .prep-section li:last-child { border-bottom: none; }
+    .prep-section li::before { content: '✓'; color: var(--green-500); font-weight: bold; font-size: 12px; }
+
+    .tablet-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .tablet-actions .btn-main { width: auto; flex: 1; padding: 12px 20px; font-size: 14px; }
+
+    /* ===== Dynamic Island (Oven) ===== */
+    .dynamic-island {
+      position: absolute;
+      top: 16px;
+      right: -320px;
+      width: 280px;
+      background: rgba(20, 83, 45, 0.95);
+      backdrop-filter: blur(16px);
+      color: #fff;
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      transition: right 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 100;
+    }
+    .dynamic-island.show { right: 16px; }
+    .dynamic-island h4 { font-size: 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .dynamic-island .temp {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--green-400);
+      transition: color 0.3s;
+    }
+    .dynamic-island .progress-bar {
+      height: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 3px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .dynamic-island .progress-fill {
+      height: 100%;
+      background: var(--green-400);
+      border-radius: 3px;
+      transition: width 0.8s ease;
+      width: 0%;
+    }
+    .dynamic-island .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green-400);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Ready Flash */
+    .ready-flash {
+      position: absolute;
+      inset: 0;
+      background: rgba(74, 222, 128, 0.3);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 50;
+      transition: opacity 0.3s;
+    }
+    .ready-flash.active {
+      animation: readyPulse 0.6s ease 3;
+    }
+
+    @keyframes readyPulse {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    /* ===== Focus Cooking Mode ===== */
+    .focus-mode {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0f2918 0%, #14532d 100%);
+      color: #fff;
+      z-index: 200;
+      flex-direction: column;
+      padding: 28px 32px;
+      animation: focusEnter 0.5s ease;
+    }
+    .focus-mode.show { display: flex; }
+
+    @keyframes focusEnter {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .focus-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .focus-header .step-indicator {
+      font-size: 16px;
+      color: var(--green-400);
+      font-weight: 600;
+    }
+    .focus-timer {
+      font-size: 14px;
+      background: rgba(255,255,255,0.1);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .focus-step-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s;
+    }
+    .focus-step-card.slide-out-left {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    .focus-step-card.slide-in-right {
+      animation: slideInRight 0.5s ease;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .focus-step-num {
+      font-size: 20px;
+      color: var(--green-400);
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+    .focus-step-text {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.35;
+      max-width: 90%;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .focus-progress-wrap {
+      margin-top: 32px;
+      width: 100%;
+      max-width: 500px;
+    }
+    .focus-progress-bar {
+      height: 12px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .focus-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-400), var(--green-500));
+      border-radius: 6px;
+      transition: width 1s linear;
+    }
+    .focus-countdown {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--green-400);
+      margin-top: 16px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .focus-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+    .gesture-hint {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      background: rgba(74, 222, 128, 0.2);
+      color: var(--green-400);
+      padding: 12px 8px;
+      border-radius: 8px 0 0 8px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.3s;
+      z-index: 210;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-right: none;
+    }
+    .gesture-hint:hover {
+      background: rgba(74, 222, 128, 0.35);
+      padding-right: 14px;
+    }
+
+    .voice-test-btn {
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .voice-test-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .btn-finish {
+      padding: 12px 28px;
+      background: var(--green-500);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-finish:hover { background: var(--green-400); }
+
+    /* AI Voice Bubble */
+    .ai-bubble {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: rgba(255,255,255,0.95);
+      color: var(--green-900);
+      padding: 24px 32px;
+      border-radius: 24px;
+      font-size: 22px;
+      font-weight: 600;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 80%;
+      text-align: center;
+    }
+    .ai-bubble.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .ai-bubble::before {
+      content: '🎙️ AI 助手';
+      display: block;
+      font-size: 12px;
+      color: var(--green-600);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    /* ===== Alert Overlays ===== */
+    .alert-overlay-tablet {
+      position: absolute;
+      inset: 0;
+      background: rgba(220, 38, 38, 0.85);
+      z-index: 500;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      animation: alertFlash 0.5s ease infinite alternate;
+    }
+    .alert-overlay-tablet.show { display: flex; }
+    @keyframes alertFlash {
+      from { background: rgba(220, 38, 38, 0.85); }
+      to { background: rgba(185, 28, 28, 0.95); }
+    }
+    .alert-overlay-tablet .alert-icon { font-size: 64px; margin-bottom: 16px; animation: shake 0.3s ease infinite; }
+    .alert-overlay-tablet h2 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+    .alert-overlay-tablet p { font-size: 16px; opacity: 0.9; }
+    .alert-dismiss {
+      margin-top: 24px;
+      padding: 12px 32px;
+      background: #fff;
+      color: var(--red-700);
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    /* Phone Alert Push */
+    .phone-alert-push {
+      position: absolute;
+      inset: 0;
+      background: rgba(185, 28, 28, 0.92);
+      z-index: 400;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      padding: 24px;
+      animation: alertFlash 0.5s ease infinite alternate;
+    }
+    .phone-alert-push.show { display: flex; }
+    .phone-alert-push .alert-icon { font-size: 48px; margin-bottom: 12px; }
+    .phone-alert-push h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .phone-alert-push p { font-size: 13px; opacity: 0.9; line-height: 1.5; }
+
+    /* Phone Thaw Alert (Lock Screen Style) */
+    .phone-thaw-alert {
+      position: absolute;
+      top: 60px;
+      left: 12px;
+      right: 12px;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      z-index: 350;
+      transform: translateY(-120%);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-left: 4px solid var(--amber-400);
+    }
+    .phone-thaw-alert.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .phone-thaw-alert .alert-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .phone-thaw-alert .app-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--green-500);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+    .phone-thaw-alert h4 { font-size: 13px; font-weight: 700; color: var(--gray-800); }
+    .phone-thaw-alert .time-ago { font-size: 11px; color: var(--gray-400); }
+    .phone-thaw-alert p { font-size: 14px; color: var(--gray-800); line-height: 1.4; }
+    .phone-thaw-alert .countdown-badge {
+      display: inline-block;
+      margin-top: 8px;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Achievement Card */
+    .achievement-card {
+      position: absolute;
+      bottom: 24px;
+      left: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, var(--green-600), var(--green-700));
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      z-index: 360;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 12px 40px rgba(22, 163, 74, 0.4);
+    }
+    .achievement-card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .achievement-card h3 { font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .achievement-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .achievement-stat {
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .achievement-stat .num { font-size: 20px; font-weight: 800; }
+    .achievement-stat .label { font-size: 10px; opacity: 0.85; margin-top: 2px; }
+
+    /* Stage 6 placeholder */
+    .stage6-panel {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeSlideIn 0.5s ease;
+    }
+    .stage6-panel.show { display: block; }
+    .stage6-panel .icon { font-size: 56px; margin-bottom: 16px; }
+    .stage6-panel h3 { font-size: 24px; color: var(--green-800); margin-bottom: 8px; }
+
+    /* Ready CTA highlight */
+    .btn-ready-glow {
+      animation: glowPulse 1s ease infinite;
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.6), 0 4px 14px rgba(34, 197, 94, 0.35);
+    }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(74, 222, 128, 0.6); }
+      50% { box-shadow: 0 0 40px rgba(74, 222, 128, 0.9); }
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: var(--green-200); border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<!-- Demo Control Bar -->
+<div class="demo-bar">
+  <h1>🌿 <span>Fresh Pal</span> 双端协同演示</h1>
+  <span class="stage-badge" id="stageBadge">Stage 4 · 烹饪前准备</span>
+  <div class="demo-divider"></div>
+  <button class="demo-btn demo-btn-warn" onclick="triggerThawAlert()">⏰ 触发解冻还剩20分钟</button>
+  <button class="demo-btn demo-btn-primary" onclick="simulateOvenReady()">🔥 模拟预热就绪</button>
+  <button class="demo-btn demo-btn-danger" onclick="triggerDryBurnAlert()">🚨 模拟灶具干烧异常</button>
+  <div class="demo-divider"></div>
+  <button class="demo-btn demo-btn-ghost" onclick="resetDemo()">↺ 重置演示</button>
+</div>
+
+<div class="main-layout">
+  <!-- ===== LEFT: Phone ===== -->
+  <div class="device-wrap">
+    <span class="device-label">📱 手机 App</span>
+    <div class="phone-shell">
+      <div class="phone-notch"></div>
+      <div class="phone-screen" id="phoneScreen">
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span id="phoneTime">09:41</span>
+          <div class="status-icons">
+            <span>📶</span><span>WiFi</span><span>🔋 87%</span>
+          </div>
+        </div>
+
+        <div class="app-content" id="phoneContent">
+          <div class="phone-header">
+            <h2>Fresh Pal</h2>
+            <p>今日推荐 · 健康减废</p>
+          </div>
+
+          <div class="recipe-card" id="phoneRecipeCard">
+            <span class="tag">🍅 今日菜谱</span>
+            <h3>西红柿炒蛋</h3>
+            <p class="meta">⏱ 25分钟 · 🔥 中等难度 · ♻️ 预计减废 180g</p>
+            <button class="btn-main" id="phoneStartBtn" onclick="startPrep()">开始准备</button>
+            <button class="btn-secondary" id="phoneOvenBtn" onclick="startOvenPreheat()" style="display:none;">开启烤箱预热</button>
+            <button class="btn-main" id="phoneCookBtn" onclick="enterCooking()" style="display:none;">一键开火，进入烹饪</button>
+          </div>
+
+          <div class="prep-summary-phone" id="phonePrepSummary">
+            <strong>✅ 备料清单已同步</strong><br>
+            食材 3 项 · 调料 4 项 · 厨具 2 项<br>
+            <span style="color:var(--green-600);font-size:12px;">已与厨房中控屏实时联动</span>
+          </div>
+        </div>
+
+        <!-- Thaw Alert -->
+        <div class="phone-thaw-alert" id="phoneThawAlert">
+          <div class="alert-header">
+            <div class="app-icon">🌿</div>
+            <div>
+              <h4>Fresh Pal · 解冻提醒</h4>
+              <span class="time-ago">刚刚</span>
+            </div>
+          </div>
+          <p>🥩 冰箱中的<strong>猪里脊</strong>正在解冻，请及时处理！</p>
+          <span class="countdown-badge">⏰ 剩余 20 分钟</span>
+        </div>
+
+        <!-- Critical Alert -->
+        <div class="phone-alert-push" id="phoneCriticalAlert">
+          <div class="alert-icon">🚨</div>
+          <h2>极危警告</h2>
+          <p>检测到灶具干烧异常！<br>请立即关闭火源并检查厨房安全</p>
+          <button class="alert-dismiss" onclick="dismissAlerts()" style="margin-top:20px;">我知道了</button>
+        </div>
+
+        <!-- Achievement -->
+        <div class="achievement-card" id="achievementCard">
+          <h3>🏆 本次烹饪减废成就报告</h3>
+          <div class="achievement-stats">
+            <div class="achievement-stat">
+              <div class="num">180g</div>
+              <div class="label">减少浪费</div>
+            </div>
+            <div class="achievement-stat">
+              <div class="num">100%</div>
+              <div class="label">食材利用率</div>
+            </div>
+            <div class="achievement-stat">
+              <div class="num">♻️ A+</div>
+              <div class="label">环保评级</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RIGHT: Tablet ===== -->
+  <div class="device-wrap">
+    <span class="device-label">🖥️ 厨房中控屏</span>
+    <div class="tablet-shell">
+      <div class="tablet-camera"></div>
+      <div class="tablet-screen" id="tabletScreen">
+        <div class="tablet-header">
+          <h2>Fresh Pal 厨房助手</h2>
+          <span class="time" id="tabletTime">09:41</span>
+        </div>
+
+        <div class="tablet-body" id="tabletBody">
+          <!-- Welcome -->
+          <div class="welcome-panel" id="welcomePanel">
+            <div class="icon">👨‍🍳</div>
+            <h3>欢迎使用 Fresh Pal</h3>
+            <p>点击「开始准备」查看今日菜谱备料看板</p>
+            <button class="btn-main" style="max-width:280px;margin:0 auto;" onclick="startPrep()">开始准备</button>
+          </div>
+
+          <!-- Prep Board -->
+          <div class="prep-board" id="prepBoard">
+            <h3>📋 备料看板 · 西红柿炒蛋</h3>
+            <div class="prep-grid">
+              <div class="prep-section highlight" id="secIngredients">
+                <h4>🥬 食材</h4>
+                <ul>
+                  <li>西红柿 2 个</li>
+                  <li>鸡蛋 3 个</li>
+                  <li>葱花 适量</li>
+                </ul>
+              </div>
+              <div class="prep-section highlight" id="secSeasonings">
+                <h4>🧂 调料</h4>
+                <ul>
+                  <li>食用油 15ml</li>
+                  <li>盐 5g</li>
+                  <li>白糖 3g</li>
+                  <li>生抽 10ml</li>
+                </ul>
+              </div>
+              <div class="prep-section highlight" id="secTools">
+                <h4>🍳 厨具</h4>
+                <ul>
+                  <li>炒锅 × 1</li>
+                  <li>烤箱（预热用）</li>
+                </ul>
+              </div>
+            </div>
+            <div class="tablet-actions">
+              <button class="btn-main" onclick="startOvenPreheat()">🔥 开启烤箱预热</button>
+              <button class="btn-main btn-ready-glow" id="tabletCookBtn" onclick="enterCooking()" style="display:none;">🍳 一键开火，进入烹饪</button>
+            </div>
+          </div>
+
+          <!-- Stage 6 -->
+          <div class="stage6-panel" id="stage6Panel">
+            <div class="icon">🎉</div>
+            <h3>烹饪完成！</h3>
+            <p style="color:var(--gray-600);font-size:14px;">美味已出炉，感谢使用 Fresh Pal 智能减废烹饪</p>
+          </div>
+        </div>
+
+        <!-- Dynamic Island -->
+        <div class="dynamic-island" id="dynamicIsland">
+          <h4><span class="pulse-dot"></span> 烤箱预热中</h4>
+          <div>当前温度：<span class="temp" id="ovenTemp">120</span>℃</div>
+          <div style="font-size:12px;opacity:0.8;margin-top:4px;">目标 200℃ · 预计 8 分钟</div>
+          <div class="progress-bar"><div class="progress-fill" id="ovenProgress"></div></div>
+        </div>
+
+        <!-- Ready Flash -->
+        <div class="ready-flash" id="readyFlash"></div>
+
+        <!-- Focus Cooking Mode -->
+        <div class="focus-mode" id="focusMode">
+          <div class="focus-header">
+            <span class="step-indicator" id="focusStepIndicator">步骤 1 / 4</span>
+            <span class="focus-timer">⏱ 专注烹饪模式</span>
+          </div>
+
+          <div class="focus-step-card" id="focusStepCard">
+            <div class="focus-step-num" id="focusStepNum">第一步</div>
+            <div class="focus-step-text" id="focusStepText">锅中倒油，下入西红柿炒出沙</div>
+            <div class="focus-progress-wrap">
+              <div class="focus-progress-bar">
+                <div class="focus-progress-fill" id="focusProgressFill"></div>
+              </div>
+              <div class="focus-countdown" id="focusCountdown">03:00</div>
+            </div>
+          </div>
+
+          <div class="gesture-hint" onclick="nextCookingStep()" title="模拟挥手-下一步">👋 模拟挥手<br>下一步</div>
+
+          <div class="focus-bottom">
+            <button class="voice-test-btn" onclick="triggerVoiceQuery()">🎙️ 模拟语音：放几克盐？</button>
+            <button class="btn-finish" onclick="finishCooking()">✅ 烹饪结束</button>
+          </div>
+
+          <!-- AI Bubble -->
+          <div class="ai-bubble" id="aiBubble">放盐 5 克，约半茶匙</div>
+        </div>
+
+        <!-- Tablet Alert -->
+        <div class="alert-overlay-tablet" id="tabletAlert">
+          <div class="alert-icon">🔥🚨</div>
+          <h2>灶具干烧异常！</h2>
+          <p>检测到温度过高且无烹饪活动<br>请立即关闭火源！</p>
+          <button class="alert-dismiss" onclick="dismissAlerts()">关闭警报</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Global State ===== */
+const state = {
+  stage: 4,
+  prepStarted: false,
+  ovenPreheating: false,
+  ovenReady: false,
+  cooking: false,
+  currentStep: 0,
+  alertActive: false,
+  countdownInterval: null,
+  ovenInterval: null,
+  focusCountdownInterval: null,
+  focusSeconds: 180,
+};
+
+const cookingSteps = [
+  { num: '第一步', text: '锅中倒油，下入西红柿炒出沙', duration: 180 },
+  { num: '第二步', text: '打入鸡蛋，快速划散炒匀', duration: 120 },
+  { num: '第三步', text: '加入调料，盐 5g、糖 3g、生抽 10ml', duration: 90 },
+  { num: '第四步', text: '撒葱花，出锅装盘', duration: 60 },
+];
+
+/* ===== Audio ===== */
+function playTone(type) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'notify') {
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+      osc.start(); osc.stop(ctx.currentTime + 0.4);
+    } else if (type === 'ready') {
+      [523, 659, 784].forEach((f, i) => {
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        o.frequency.value = f;
+        g.gain.setValueAtTime(0.25, ctx.currentTime + i * 0.15);
+        g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + i * 0.15 + 0.3);
+        o.start(ctx.currentTime + i * 0.15);
+        o.stop(ctx.currentTime + i * 0.15 + 0.3);
+      });
+    } else if (type === 'alert') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(800, ctx.currentTime);
+      osc.frequency.setValueAtTime(600, ctx.currentTime + 0.15);
+      osc.frequency.setValueAtTime(800, ctx.currentTime + 0.3);
+      gain.gain.setValueAtTime(0.4, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+      osc.start(); osc.stop(ctx.currentTime + 0.6);
+    }
+  } catch(e) { /* silent fallback */ }
+}
+
+function playAlertLoop() {
+  if (!state.alertActive) return;
+  playTone('alert');
+  setTimeout(playAlertLoop, 800);
+}
+
+/* ===== Clock ===== */
+function updateClock() {
+  const now = new Date();
+  const t = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false });
+  document.getElementById('phoneTime').textContent = t;
+  document.getElementById('tabletTime').textContent = t;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+/* ===== Stage Badge ===== */
+function updateStageBadge(text) {
+  document.getElementById('stageBadge').textContent = text;
+}
+
+/* ===== Step 1: Start Prep ===== */
+function startPrep() {
+  if (state.prepStarted) return;
+  state.prepStarted = true;
+
+  // Phone
+  document.getElementById('phonePrepSummary').classList.add('show');
+  document.getElementById('phoneOvenBtn').style.display = 'block';
+
+  // Tablet
+  document.getElementById('welcomePanel').style.display = 'none';
+  document.getElementById('prepBoard').classList.add('show');
+
+  // Highlight animation stagger
+  ['secIngredients', 'secSeasonings', 'secTools'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.classList.remove('highlight');
+    setTimeout(() => el.classList.add('highlight'), i * 200);
+  });
+}
+
+/* ===== Step 2: Thaw Alert ===== */
+function triggerThawAlert() {
+  const alert = document.getElementById('phoneThawAlert');
+  alert.classList.add('show');
+  playTone('notify');
+  setTimeout(() => playTone('notify'), 300);
+}
+
+/* ===== Step 3: Oven Preheat ===== */
+function startOvenPreheat() {
+  if (state.ovenPreheating || state.ovenReady) return;
+  if (!state.prepStarted) startPrep();
+
+  state.ovenPreheating = true;
+  document.getElementById('dynamicIsland').classList.add('show');
+
+  let temp = 120;
+  const target = 200;
+  const tempEl = document.getElementById('ovenTemp');
+  const progressEl = document.getElementById('ovenProgress');
+
+  state.ovenInterval = setInterval(() => {
+    if (temp < target) {
+      temp += Math.random() * 8 + 4;
+      if (temp > target) temp = target;
+      tempEl.textContent = Math.round(temp);
+      progressEl.style.width = ((temp - 120) / (target - 120) * 100) + '%';
+    }
+  }, 600);
+}
+
+/* ===== Step 4: Oven Ready ===== */
+function simulateOvenReady() {
+  if (!state.ovenPreheating && !state.prepStarted) {
+    startPrep();
+    startOvenPreheat();
+    setTimeout(doOvenReady, 300);
+    return;
+  }
+  doOvenReady();
+}
+
+function doOvenReady() {
+  if (state.ovenInterval) clearInterval(state.ovenInterval);
+  state.ovenPreheating = false;
+  state.ovenReady = true;
+
+  document.getElementById('ovenTemp').textContent = '200';
+  document.getElementById('ovenProgress').style.width = '100%';
+
+  const island = document.getElementById('dynamicIsland');
+  island.querySelector('h4').innerHTML = '✅ <span style="color:#4ade80">预热完成</span>';
+
+  // Flash + sound
+  const flash = document.getElementById('readyFlash');
+  flash.classList.add('active');
+  playTone('ready');
+  setTimeout(() => flash.classList.remove('active'), 2000);
+
+  // Show cook buttons
+  document.getElementById('tabletCookBtn').style.display = 'block';
+  document.getElementById('phoneOvenBtn').style.display = 'none';
+  document.getElementById('phoneCookBtn').style.display = 'block';
+  document.getElementById('phoneCookBtn').classList.add('btn-ready-glow');
+}
+
+/* ===== Stage 5: Enter Cooking ===== */
+function enterCooking() {
+  if (!state.ovenReady && !state.prepStarted) {
+    startPrep();
+    doOvenReady();
+  }
+  state.cooking = true;
+  state.currentStep = 0;
+  state.stage = 5;
+  updateStageBadge('Stage 5 · 烹饪中辅助');
+
+  // Hide prep, show focus
+  document.getElementById('prepBoard').classList.remove('show');
+  document.getElementById('dynamicIsland').classList.remove('show');
+  document.getElementById('focusMode').classList.add('show');
+
+  // Phone update
+  document.getElementById('phoneCookBtn').style.display = 'none';
+  document.getElementById('phoneRecipeCard').querySelector('.tag').textContent = '🔥 烹饪进行中';
+  document.getElementById('phoneRecipeCard').querySelector('h3').textContent = '专注模式已同步';
+
+  renderCookingStep();
+  startFocusCountdown();
+}
+
+function renderCookingStep() {
+  const step = cookingSteps[state.currentStep];
+  document.getElementById('focusStepIndicator').textContent = `步骤 ${state.currentStep + 1} / ${cookingSteps.length}`;
+  document.getElementById('focusStepNum').textContent = step.num;
+  document.getElementById('focusStepText').textContent = step.text;
+  state.focusSeconds = step.duration;
+  updateFocusCountdownDisplay();
+  document.getElementById('focusProgressFill').style.width = '0%';
+}
+
+function startFocusCountdown() {
+  if (state.focusCountdownInterval) clearInterval(state.focusCountdownInterval);
+  const step = cookingSteps[state.currentStep];
+  let elapsed = 0;
+
+  state.focusCountdownInterval = setInterval(() => {
+    if (state.alertActive) return;
+    elapsed++;
+    state.focusSeconds = step.duration - elapsed;
+    if (state.focusSeconds <= 0) state.focusSeconds = 0;
+    updateFocusCountdownDisplay();
+    document.getElementById('focusProgressFill').style.width = (elapsed / step.duration * 100) + '%';
+    if (state.focusSeconds <= 0) clearInterval(state.focusCountdownInterval);
+  }, 1000);
+}
+
+function updateFocusCountdownDisplay() {
+  const m = Math.floor(state.focusSeconds / 60);
+  const s = state.focusSeconds % 60;
+  document.getElementById('focusCountdown').textContent =
+    String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+/* ===== Step 2: Next Step (Gesture) ===== */
+function nextCookingStep() {
+  if (!state.cooking || state.alertActive) return;
+  if (state.currentStep >= cookingSteps.length - 1) return;
+
+  const card = document.getElementById('focusStepCard');
+  card.classList.add('slide-out-left');
+
+  setTimeout(() => {
+    state.currentStep++;
+    renderCookingStep();
+    card.classList.remove('slide-out-left');
+    card.classList.add('slide-in-right');
+    startFocusCountdown();
+    setTimeout(() => card.classList.remove('slide-in-right'), 500);
+  }, 400);
+}
+
+/* ===== Step 3: Voice Query ===== */
+function triggerVoiceQuery() {
+  if (!state.cooking || state.alertActive) return;
+  const bubble = document.getElementById('aiBubble');
+  bubble.classList.add('show');
+  playTone('notify');
+  setTimeout(() => bubble.classList.remove('show'), 3000);
+}
+
+/* ===== Step 4: Dry Burn Alert ===== */
+function triggerDryBurnAlert() {
+  if (!state.cooking) {
+    enterCooking();
+    setTimeout(() => showAlerts(), 500);
+    return;
+  }
+  showAlerts();
+}
+
+function showAlerts() {
+  state.alertActive = true;
+  document.getElementById('tabletAlert').classList.add('show');
+  document.getElementById('phoneCriticalAlert').classList.add('show');
+  playAlertLoop();
+}
+
+function dismissAlerts() {
+  state.alertActive = false;
+  document.getElementById('tabletAlert').classList.remove('show');
+  document.getElementById('phoneCriticalAlert').classList.remove('show');
+}
+
+/* ===== Step 5: Finish Cooking ===== */
+function finishCooking() {
+  if (state.alertActive) dismissAlerts();
+
+  state.cooking = false;
+  state.stage = 6;
+  updateStageBadge('Stage 6 · 烹饪完成');
+
+  if (state.focusCountdownInterval) clearInterval(state.focusCountdownInterval);
+
+  // Tablet: focus → stage 6
+  document.getElementById('focusMode').classList.remove('show');
+  document.getElementById('stage6Panel').classList.add('show');
+
+  // Phone: achievement card
+  document.getElementById('phoneRecipeCard').querySelector('.tag').textContent = '✅ 已完成';
+  document.getElementById('phoneRecipeCard').querySelector('h3').textContent = '西红柿炒蛋';
+  setTimeout(() => {
+    document.getElementById('achievementCard').classList.add('show');
+    playTone('ready');
+  }, 600);
+}
+
+/* ===== Reset ===== */
+function resetDemo() {
+  state.stage = 4;
+  state.prepStarted = false;
+  state.ovenPreheating = false;
+  state.ovenReady = false;
+  state.cooking = false;
+  state.currentStep = 0;
+  state.alertActive = false;
+  if (state.ovenInterval) clearInterval(state.ovenInterval);
+  if (state.focusCountdownInterval) clearInterval(state.focusCountdownInterval);
+
+  updateStageBadge('Stage 4 · 烹饪前准备');
+
+  // Phone reset
+  document.getElementById('phonePrepSummary').classList.remove('show');
+  document.getElementById('phoneOvenBtn').style.display = 'none';
+  document.getElementById('phoneCookBtn').style.display = 'none';
+  document.getElementById('phoneCookBtn').classList.remove('btn-ready-glow');
+  document.getElementById('phoneThawAlert').classList.remove('show');
+  document.getElementById('phoneCriticalAlert').classList.remove('show');
+  document.getElementById('achievementCard').classList.remove('show');
+  document.getElementById('phoneRecipeCard').querySelector('.tag').textContent = '🍅 今日菜谱';
+  document.getElementById('phoneRecipeCard').querySelector('h3').textContent = '西红柿炒蛋';
+
+  // Tablet reset
+  document.getElementById('welcomePanel').style.display = 'block';
+  document.getElementById('prepBoard').classList.remove('show');
+  document.getElementById('stage6Panel').classList.remove('show');
+  document.getElementById('dynamicIsland').classList.remove('show');
+  document.getElementById('dynamicIsland').querySelector('h4').innerHTML = '<span class="pulse-dot"></span> 烤箱预热中';
+  document.getElementById('ovenTemp').textContent = '120';
+  document.getElementById('ovenProgress').style.width = '0%';
+  document.getElementById('tabletCookBtn').style.display = 'none';
+  document.getElementById('focusMode').classList.remove('show');
+  document.getElementById('tabletAlert').classList.remove('show');
+  document.getElementById('readyFlash').classList.remove('active');
+  document.getElementById('aiBubble').classList.remove('show');
+}
+</script>
+</body>
+</html>
