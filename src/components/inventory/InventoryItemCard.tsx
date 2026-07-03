@@ -15,10 +15,10 @@ function getExpiryStatus(expiryDate: string): { label: string; color: string } {
   const daysLeft = Math.ceil(
     (new Date(expiryDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24),
   )
-  if (daysLeft <= 0) return { label: '已过期', color: 'text-red-500 bg-red-50' }
-  if (daysLeft <= 2) return { label: `${daysLeft}天`, color: 'text-warm-500 bg-warm-50' }
-  if (daysLeft <= 5) return { label: `${daysLeft}天`, color: 'text-yellow-600 bg-yellow-50' }
-  return { label: `${daysLeft}天`, color: 'text-fresh-600 bg-fresh-50' }
+  if (daysLeft <= 0) return { label: 'Expired', color: 'text-red-500 bg-red-50' }
+  if (daysLeft <= 2) return { label: `${daysLeft}d`, color: 'text-warm-500 bg-warm-50' }
+  if (daysLeft <= 5) return { label: `${daysLeft}d`, color: 'text-yellow-600 bg-yellow-50' }
+  return { label: `${daysLeft}d`, color: 'text-fresh-600 bg-fresh-50' }
 }
 
 export default function InventoryItemCard({
@@ -66,7 +66,7 @@ export default function InventoryItemCard({
             </div>
           </div>
           <div className="mt-2 flex items-center gap-2">
-            <label className="text-xs text-gray-400">保质期</label>
+            <label className="text-xs text-gray-400">Expiry</label>
             <input
               type="date"
               value={item.expiryDate}
@@ -76,13 +76,13 @@ export default function InventoryItemCard({
           </div>
           <div className="mt-3 flex gap-2">
             <Button size="sm" variant="danger" onClick={() => onMarkWaste(item)}>
-              标记扔掉
+              Mark as waste
             </Button>
             <button
               type="button"
               onClick={() => onDelete(item.id)}
               className="rounded-lg p-1.5 text-gray-300 hover:bg-gray-50 hover:text-red-400"
-              aria-label="删除"
+              aria-label="Delete"
             >
               <Trash2 size={16} />
             </button>

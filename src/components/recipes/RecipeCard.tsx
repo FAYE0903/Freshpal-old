@@ -21,7 +21,7 @@ export default function RecipeCard({ recipe, index = 0 }: RecipeCardProps) {
               <h3 className="font-semibold text-gray-900">{recipe.name}</h3>
               {recipe.missingCount === 0 && (
                 <span className="shrink-0 rounded-full bg-fresh-100 px-2 py-0.5 text-xs font-medium text-fresh-700">
-                  零采购
+                  Zero shopping
                 </span>
               )}
             </div>
@@ -29,14 +29,14 @@ export default function RecipeCard({ recipe, index = 0 }: RecipeCardProps) {
             <div className="mt-2 flex items-center gap-3 text-xs text-gray-400">
               <span className="flex items-center gap-1">
                 <Clock size={12} />
-                {recipe.cookTime} 分钟
+                {recipe.cookTime} min
               </span>
               {recipe.missingCount > 0 ? (
-                <span className="text-warm-500">缺 {recipe.missingCount} 样食材</span>
+                <span className="text-warm-500">Missing {recipe.missingCount} items</span>
               ) : (
                 <span className="flex items-center gap-1 text-fresh-600">
                   <Sparkles size={12} />
-                  食材齐全
+                  All ingredients
                 </span>
               )}
             </div>

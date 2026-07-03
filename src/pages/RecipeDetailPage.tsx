@@ -23,9 +23,9 @@ export default function RecipeDetailPage() {
   if (!recipe) {
     return (
       <div className="page-container text-center">
-        <p className="text-gray-500">菜谱不存在</p>
+        <p className="text-gray-500">Recipe not found</p>
         <Button className="mt-4" onClick={() => navigate('/recipes')}>
-          返回
+          Back
         </Button>
       </div>
     )
@@ -53,7 +53,7 @@ export default function RecipeDetailPage() {
         className="mb-4 flex items-center gap-2 text-sm text-gray-500"
       >
         <ArrowLeft size={18} />
-        返回
+        Back
       </button>
 
       <div className="mb-6 text-center">
@@ -65,19 +65,19 @@ export default function RecipeDetailPage() {
         <div className="mt-3 flex items-center justify-center gap-4 text-xs text-gray-400">
           <span className="flex items-center gap-1">
             <Clock size={14} />
-            {recipe.cookTime} 分钟
+            {recipe.cookTime} min
           </span>
-          <span>{recipe.difficulty === 'easy' ? '简单' : '中等'}</span>
+          <span>{recipe.difficulty === 'easy' ? 'Easy' : 'Medium'}</span>
           {hasAll ? (
-            <span className="text-fresh-600 font-medium">食材齐全 ✓</span>
+            <span className="text-fresh-600 font-medium">All ingredients ✓</span>
           ) : (
-            <span className="text-warm-500">缺 {missing.length} 样</span>
+            <span className="text-warm-500">Missing {missing.length}</span>
           )}
         </div>
       </div>
 
       <Card className="mb-4">
-        <h2 className="mb-3 text-sm font-semibold text-gray-900">所需食材</h2>
+        <h2 className="mb-3 text-sm font-semibold text-gray-900">Ingredients</h2>
         <ul className="flex flex-col gap-2">
           {recipe.ingredients.map((ing) => {
             const inStock = inventory.some(
@@ -99,7 +99,7 @@ export default function RecipeDetailPage() {
       </Card>
 
       <Card className="mb-6">
-        <h2 className="mb-3 text-sm font-semibold text-gray-900">烹饪步骤</h2>
+        <h2 className="mb-3 text-sm font-semibold text-gray-900">Steps</h2>
         <ol className="flex flex-col gap-3">
           {recipe.steps.map((step, i) => (
             <li key={i} className="flex gap-3 text-sm">
@@ -114,7 +114,7 @@ export default function RecipeDetailPage() {
 
       {scheduled && (
         <div className="mb-4 rounded-xl bg-fresh-50 px-4 py-3 text-sm text-fresh-700">
-          已加入备忘，{new Date(scheduleDate).toLocaleDateString('zh-CN')} 做饭 🎉
+          Added to schedule for {new Date(scheduleDate).toLocaleDateString('en-US')} 🎉
         </div>
       )}
 
@@ -122,7 +122,7 @@ export default function RecipeDetailPage() {
         {!hasAll && (
           <Button fullWidth size="lg" onClick={handleGenerateList}>
             <ShoppingCart size={18} />
-            生成购买清单
+            Generate shopping list
           </Button>
         )}
         <Button
@@ -132,23 +132,23 @@ export default function RecipeDetailPage() {
           onClick={() => setScheduleOpen(true)}
         >
           <Calendar size={18} />
-          加入备忘 / 预约做饭
+          Schedule meal
         </Button>
       </div>
 
       <Modal
         open={scheduleOpen}
         onClose={() => setScheduleOpen(false)}
-        title="预约做饭"
+        title="Schedule meal"
         footer={
           <Button fullWidth onClick={handleSchedule}>
-            确认预约
+            Confirm
           </Button>
         }
       >
         <div className="flex flex-col gap-4">
           <div>
-            <label className="mb-1 block text-xs text-gray-500">日期</label>
+            <label className="mb-1 block text-xs text-gray-500">Date</label>
             <input
               type="date"
               value={scheduleDate}
@@ -157,12 +157,12 @@ export default function RecipeDetailPage() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-gray-500">备注（可选）</label>
+            <label className="mb-1 block text-xs text-gray-500">Note (optional)</label>
             <input
               type="text"
               value={scheduleNote}
               onChange={(e) => setScheduleNote(e.target.value)}
-              placeholder="如：周末午餐"
+              placeholder="e.g. Weekend lunch"
               className="w-full rounded-xl border border-gray-200 px-3 py-2.5 text-sm"
             />
           </div>

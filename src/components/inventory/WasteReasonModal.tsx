@@ -18,9 +18,10 @@ export default function WasteReasonModal({
   onSelect,
 }: WasteReasonModalProps) {
   return (
-    <Modal open={open} onClose={onClose} title="标记扔掉">
+    <Modal open={open} onClose={onClose} title="Mark as waste">
       <p className="mb-4 text-sm text-gray-600">
-        请选择 <span className="font-medium text-gray-900">{itemName}</span> 的处理原因，这将计入本周报告：
+        Why are you discarding <span className="font-medium text-gray-900">{itemName}</span>?
+        This will be included in this week&apos;s report:
       </p>
       <div className="flex flex-col gap-2">
         {reasons.map((reason) => (

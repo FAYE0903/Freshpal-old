@@ -18,8 +18,8 @@ export default function ExpiryAlertBanner({ items, onItemClick }: ExpiryAlertBan
           <AlertTriangle size={16} className="text-warm-500" />
         </div>
         <div>
-          <p className="text-sm font-semibold text-gray-900">临期提醒</p>
-          <p className="text-xs text-gray-500">{items.length} 项食材需要优先处理</p>
+          <p className="text-sm font-semibold text-gray-900">Expiring soon</p>
+          <p className="text-xs text-gray-500">{items.length} items need attention</p>
         </div>
       </div>
       <div className="flex gap-2 overflow-x-auto pb-1">
@@ -38,7 +38,7 @@ export default function ExpiryAlertBanner({ items, onItemClick }: ExpiryAlertBan
               <div>
                 <p className="text-sm font-medium text-gray-800">{item.name}</p>
                 <p className="text-xs text-warm-500">
-                  {daysLeft <= 0 ? '已过期' : `${daysLeft} 天后过期`}
+                  {daysLeft <= 0 ? 'Expired' : `Expires in ${daysLeft} day${daysLeft === 1 ? '' : 's'}`}
                 </p>
               </div>
             </button>

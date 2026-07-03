@@ -27,7 +27,7 @@ export default function Modal({ open, onClose, title, children, footer }: ModalP
             type="button"
             onClick={onClose}
             className="rounded-full p-1.5 text-gray-400 hover:bg-gray-100"
-            aria-label="关闭"
+            aria-label="Close"
           >
             <X size={20} />
           </button>
@@ -56,7 +56,7 @@ export function ConfirmModal({
   onConfirm,
   title,
   message,
-  confirmLabel = '确认',
+  confirmLabel = 'Confirm',
   confirmVariant = 'primary',
 }: ConfirmModalProps) {
   return (
@@ -67,7 +67,7 @@ export function ConfirmModal({
       footer={
         <div className="flex gap-3">
           <Button variant="secondary" fullWidth onClick={onClose}>
-            取消
+            Cancel
           </Button>
           <Button
             variant={confirmVariant}

@@ -13,19 +13,19 @@ export default function RecipesPage() {
       <header className="mb-6">
         <div className="flex items-center gap-2">
           <ChefHat className="text-fresh-600" size={24} />
-          <h1 className="text-xl font-bold text-gray-900">智能菜谱</h1>
+          <h1 className="text-xl font-bold text-gray-900">Smart recipes</h1>
         </div>
         <p className="mt-1 text-sm text-gray-500">
-          根据库存 + 口味偏好，推荐 {recommendedRecipes.length} 道低采购菜谱
+          Based on your inventory and taste — {recommendedRecipes.length} low-shopping picks
         </p>
       </header>
 
       {inventory.length === 0 ? (
         <Card className="text-center">
           <Sparkles className="mx-auto mb-3 text-fresh-400" size={32} />
-          <p className="text-sm text-gray-500">需要先录入冰箱库存才能推荐菜谱</p>
+          <p className="text-sm text-gray-500">Add fridge inventory first to get recipe recommendations</p>
           <Link to="/scan" className="mt-4 inline-block">
-            <Button>去扫描冰箱</Button>
+            <Button>Scan fridge</Button>
           </Link>
         </Card>
       ) : (

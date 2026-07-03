@@ -19,15 +19,15 @@ export default function ShoppingListPage() {
       <header className="mb-6">
         <div className="flex items-center gap-2">
           <ShoppingCart className="text-fresh-600" size={24} />
-          <h1 className="text-xl font-bold text-gray-900">购买清单</h1>
+          <h1 className="text-xl font-bold text-gray-900">Shopping list</h1>
         </div>
-        <p className="mt-1 text-sm text-gray-500">去超市时，买好一项划掉一项</p>
+        <p className="mt-1 text-sm text-gray-500">At the store — check off each item as you buy it</p>
       </header>
 
       {shoppingList.length > 0 && (
         <Card className="mb-6">
           <div className="mb-2 flex items-center justify-between text-sm">
-            <span className="text-gray-500">采购进度</span>
+            <span className="text-gray-500">Shopping progress</span>
             <span className="font-semibold text-fresh-600">{progress}%</span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-gray-100">
@@ -37,17 +37,17 @@ export default function ShoppingListPage() {
             />
           </div>
           <p className="mt-2 text-xs text-gray-400">
-            已完成 {checked.length} / {shoppingList.length} 项
+            {checked.length} of {shoppingList.length} done
           </p>
         </Card>
       )}
 
       {shoppingList.length === 0 ? (
         <div className="py-16 text-center">
-          <p className="text-sm text-gray-500">暂无购买清单</p>
-          <p className="mt-1 text-xs text-gray-400">选择菜谱后自动生成缺少的食材</p>
+          <p className="text-sm text-gray-500">No shopping list yet</p>
+          <p className="mt-1 text-xs text-gray-400">Pick a recipe to auto-generate missing ingredients</p>
           <Link to="/recipes" className="mt-4 inline-block">
-            <Button>浏览菜谱</Button>
+            <Button>Browse recipes</Button>
           </Link>
         </div>
       ) : (
@@ -55,7 +55,7 @@ export default function ShoppingListPage() {
           {unchecked.length > 0 && (
             <section>
               <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-gray-400">
-                待购买 ({unchecked.length})
+                To buy ({unchecked.length})
               </h2>
               <div className="flex flex-col gap-2">
                 {unchecked.map((item) => (
@@ -71,7 +71,7 @@ export default function ShoppingListPage() {
           {checked.length > 0 && (
             <section>
               <h2 className="mb-3 text-xs font-medium uppercase tracking-wide text-gray-400">
-                已购买 ({checked.length})
+                Purchased ({checked.length})
               </h2>
               <div className="flex flex-col gap-2">
                 {checked.map((item) => (

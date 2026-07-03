@@ -77,23 +77,23 @@ export interface WeeklyReport {
 }
 
 export const TASTE_LABELS: Record<TastePreference, string> = {
-  light: '清淡',
-  spicy: '麻辣',
-  sweet: '偏甜',
-  savory: '咸鲜',
+  light: 'Light',
+  spicy: 'Spicy',
+  sweet: 'Sweet',
+  savory: 'Savory',
 }
 
 export const CORE_NEED_LABELS: Record<CoreNeed, string> = {
-  save_money: '省钱',
-  nutrition: '营养健康',
-  quick_meal: '快手菜',
-  variety: '多样尝鲜',
+  save_money: 'Save Money',
+  nutrition: 'Nutrition',
+  quick_meal: 'Quick Meals',
+  variety: 'Try New Things',
 }
 
 export const WASTE_REASON_LABELS: Record<WasteReason, string> = {
-  expired: '过期',
-  spoiled: '变质',
-  leftover: '剩菜',
+  expired: 'Expired',
+  spoiled: 'Spoiled',
+  leftover: 'Leftover',
 }
 
 export const CATEGORY_EMOJI: Record<string, string> = {

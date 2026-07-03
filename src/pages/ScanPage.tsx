@@ -60,7 +60,7 @@ export default function ScanPage() {
         >
           <ArrowLeft size={20} />
         </button>
-        <h1 className="text-lg font-semibold">扫描冰箱</h1>
+        <h1 className="text-lg font-semibold">Scan fridge</h1>
       </div>
 
       <input
@@ -75,11 +75,11 @@ export default function ScanPage() {
       {phase !== 'results' ? (
         <div className="relative overflow-hidden rounded-2xl bg-gray-900 aspect-[3/4]">
           {previewUrl ? (
-            <img src={previewUrl} alt="冰箱预览" className="h-full w-full object-cover" />
+            <img src={previewUrl} alt="Fridge preview" className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full flex-col items-center justify-center text-white/60">
               <Camera size={48} className="mb-4" />
-              <p className="text-sm">点击下方按钮拍摄冰箱内部</p>
+              <p className="text-sm">Tap below to photograph the inside of your fridge</p>
             </div>
           )}
           <ScanOverlay phase={phase === 'ready' ? 'idle' : phase === 'scanning' ? 'scanning' : 'processing'} />
@@ -89,7 +89,7 @@ export default function ScanPage() {
           <div className="mb-4 flex items-center gap-2 rounded-xl bg-fresh-50 px-4 py-3">
             <Check className="text-fresh-600" size={20} />
             <p className="text-sm text-fresh-700">
-              识别完成！共 {results.length} 项食材，可手动微调
+              Done! Found {results.length} items — adjust manually if needed
             </p>
           </div>
           <div className="flex max-h-[50vh] flex-col gap-2 overflow-y-auto">
@@ -141,7 +141,7 @@ export default function ScanPage() {
       <div className="mt-6">
         {phase === 'results' ? (
           <Button fullWidth size="lg" onClick={handleSave}>
-            一键存入库存
+            Save to inventory
           </Button>
         ) : (
           <Button
@@ -151,7 +151,7 @@ export default function ScanPage() {
             disabled={phase === 'scanning' || phase === 'processing'}
           >
             <Camera size={20} />
-            {phase === 'ready' ? '拍摄冰箱' : '识别中...'}
+            {phase === 'ready' ? 'Take photo' : 'Recognizing...'}
           </Button>
         )}
       </div>

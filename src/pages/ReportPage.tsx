@@ -21,21 +21,21 @@ export default function ReportPage() {
       <header className="mb-6">
         <div className="flex items-center gap-2">
           <BarChart3 className="text-fresh-600" size={24} />
-          <h1 className="text-xl font-bold text-gray-900">AI 膳食报告</h1>
+          <h1 className="text-xl font-bold text-gray-900">AI meal report</h1>
         </div>
-        <p className="mt-1 text-sm text-gray-500">每周日自动生成 · 情感抚慰与行为建议</p>
+        <p className="mt-1 text-sm text-gray-500">Generated every Sunday · insights and tips</p>
       </header>
 
       {!report ? (
         <div className="py-16 text-center">
-          <Button onClick={refreshReport}>生成本周报告</Button>
+          <Button onClick={refreshReport}>Generate this week&apos;s report</Button>
         </div>
       ) : (
         <>
           <Card className="mb-4 border border-fresh-200 bg-gradient-to-br from-fresh-50 to-white">
             <div className="mb-3 flex items-center gap-2">
               <Leaf className="text-fresh-600" size={20} />
-              <span className="text-xs font-medium text-fresh-600">本周 AI 反馈</span>
+              <span className="text-xs font-medium text-fresh-600">This week&apos;s AI feedback</span>
             </div>
             <p className="text-sm leading-relaxed text-gray-700">{report.aiMessage}</p>
             {report.wasteReductionPercent > 0 && (
@@ -45,7 +45,7 @@ export default function ReportPage() {
                   <p className="text-lg font-bold text-fresh-700">
                     -{report.wasteReductionPercent}%
                   </p>
-                  <p className="text-xs text-gray-400">食物浪费下降</p>
+                  <p className="text-xs text-gray-400">Food waste down</p>
                 </div>
               </div>
             )}
@@ -53,20 +53,20 @@ export default function ReportPage() {
 
           <div className="mb-4 grid grid-cols-2 gap-3">
             <Card padding="sm">
-              <p className="text-xs text-gray-400">本周做饭</p>
+              <p className="text-xs text-gray-400">Meals cooked</p>
               <p className="text-2xl font-bold text-gray-900">{report.cookedItems.length}</p>
-              <p className="text-xs text-gray-400">道菜</p>
+              <p className="text-xs text-gray-400">recipes</p>
             </Card>
             <Card padding="sm">
-              <p className="text-xs text-gray-400">本周丢弃</p>
+              <p className="text-xs text-gray-400">Discarded</p>
               <p className="text-2xl font-bold text-warm-500">{report.wastedItems.length}</p>
-              <p className="text-xs text-gray-400">项食材</p>
+              <p className="text-xs text-gray-400">items</p>
             </Card>
           </div>
 
           {report.cookedItems.length > 0 && (
             <Card className="mb-4">
-              <h2 className="mb-3 text-sm font-semibold">本周消耗</h2>
+              <h2 className="mb-3 text-sm font-semibold">Used this week</h2>
               <div className="flex flex-wrap gap-2">
                 {report.cookedItems.map((item) => (
                   <span
@@ -82,7 +82,7 @@ export default function ReportPage() {
 
           {report.wastedItems.length > 0 && (
             <Card className="mb-4">
-              <h2 className="mb-3 text-sm font-semibold">本周丢弃记录</h2>
+              <h2 className="mb-3 text-sm font-semibold">Discarded this week</h2>
               <ul className="flex flex-col gap-2">
                 {report.wastedItems.map((w) => (
                   <li
@@ -104,7 +104,7 @@ export default function ReportPage() {
           <Card className="mb-4">
             <div className="mb-3 flex items-center gap-2">
               <Lightbulb className="text-warm-400" size={18} />
-              <h2 className="text-sm font-semibold">行为建议</h2>
+              <h2 className="text-sm font-semibold">Suggestions</h2>
             </div>
             <ul className="flex flex-col gap-2">
               {report.suggestions.map((s, i) => (
@@ -123,7 +123,7 @@ export default function ReportPage() {
           {wasteRecords.length === 0 && (
             <Card className="mt-4 text-center">
               <p className="text-xs text-gray-400">
-                在库存页「标记扔掉」可记录浪费数据，报告将更准确
+                Use &quot;Mark as waste&quot; on the Inventory page to track waste — reports will be more accurate
               </p>
             </Card>
           )}

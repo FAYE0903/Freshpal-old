@@ -35,7 +35,7 @@ export default function ShoppingListItem({ item, onToggle }: ShoppingListItemPro
             {item.name}
           </p>
           <p className="text-xs text-gray-400">
-            {item.quantity}{item.unit} · 来自「{item.recipeName}」
+            {item.quantity}{item.unit} · from &quot;{item.recipeName}&quot;
           </p>
         </div>
       </div>

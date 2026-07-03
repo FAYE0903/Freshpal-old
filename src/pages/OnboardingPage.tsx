@@ -39,7 +39,7 @@ export default function OnboardingPage() {
             <Leaf className="text-white" size={32} />
           </div>
           <h1 className="text-2xl font-bold text-gray-900">Fresh Pal</h1>
-          <p className="mt-2 text-sm text-gray-500">智能家庭食品闭环管理</p>
+          <p className="mt-2 text-sm text-gray-500">Smart household food management</p>
         </div>
 
         <div className="mb-6 flex justify-center gap-2">
@@ -56,8 +56,8 @@ export default function OnboardingPage() {
 
         {step === 0 && (
           <div className="animate-fade-up flex flex-1 flex-col">
-            <h2 className="mb-2 text-lg font-semibold">家庭人数</h2>
-            <p className="mb-6 text-sm text-gray-500">帮助我们估算合适的采购量</p>
+            <h2 className="mb-2 text-lg font-semibold">Household size</h2>
+            <p className="mb-6 text-sm text-gray-500">Helps us estimate the right grocery amounts</p>
             <div className="flex items-center justify-center gap-6">
               <button
                 type="button"
@@ -68,7 +68,7 @@ export default function OnboardingPage() {
               </button>
               <div className="text-center">
                 <span className="text-5xl font-bold text-fresh-600">{householdSize}</span>
-                <p className="mt-1 text-sm text-gray-400">人</p>
+                <p className="mt-1 text-sm text-gray-400">people</p>
               </div>
               <button
                 type="button"
@@ -80,15 +80,15 @@ export default function OnboardingPage() {
             </div>
             <div className="mt-8 flex items-center justify-center gap-2 text-sm text-gray-400">
               <Users size={16} />
-              <span>{householdSize} 人家庭</span>
+              <span>Household of {householdSize}</span>
             </div>
           </div>
         )}
 
         {step === 1 && (
           <div className="animate-fade-up flex flex-1 flex-col">
-            <h2 className="mb-2 text-lg font-semibold">口味偏好</h2>
-            <p className="mb-6 text-sm text-gray-500">可多选，AI 将据此推荐菜谱</p>
+            <h2 className="mb-2 text-lg font-semibold">Taste preferences</h2>
+            <p className="mb-6 text-sm text-gray-500">Select all that apply — AI uses these for recipe picks</p>
             <div className="grid grid-cols-2 gap-3">
               {tasteOptions.map((t) => (
                 <button
@@ -111,8 +111,8 @@ export default function OnboardingPage() {
 
         {step === 2 && (
           <div className="animate-fade-up flex flex-1 flex-col">
-            <h2 className="mb-2 text-lg font-semibold">核心需求</h2>
-            <p className="mb-6 text-sm text-gray-500">您最希望 Fresh Pal 帮您解决什么？</p>
+            <h2 className="mb-2 text-lg font-semibold">What matters most?</h2>
+            <p className="mb-6 text-sm text-gray-500">What do you want Fresh Pal to help you with?</p>
             <div className="flex flex-col gap-3">
               {needOptions.map((n) => (
                 <button
@@ -144,7 +144,7 @@ export default function OnboardingPage() {
               onClick={() => setStep(step + 1)}
               disabled={step === 1 && tastePreferences.length === 0}
             >
-              下一步
+              Next
               <ChevronRight size={18} />
             </Button>
           ) : (
@@ -154,7 +154,7 @@ export default function OnboardingPage() {
               onClick={handleFinish}
               disabled={coreNeeds.length === 0}
             >
-              开始使用
+              Get started
             </Button>
           )}
         </div>

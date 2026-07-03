@@ -30,9 +30,9 @@ export default function HomePage() {
   return (
     <div className="page-container">
       <header className="mb-6">
-        <p className="text-sm text-gray-500">欢迎回来 👋</p>
+        <p className="text-sm text-gray-500">Welcome back 👋</p>
         <h1 className="text-2xl font-bold text-gray-900">
-          {profile.householdSize} 人家庭的冰箱
+          Fridge for a household of {profile.householdSize}
         </h1>
       </header>
 
@@ -49,15 +49,15 @@ export default function HomePage() {
         <Link to="/scan">
           <Card className="flex flex-col items-center gap-2 bg-gradient-to-br from-fresh-500 to-fresh-600 text-white shadow-float">
             <Camera size={28} />
-            <span className="text-sm font-semibold">扫描冰箱</span>
-            <span className="text-xs text-fresh-100">AI 拍照识别</span>
+            <span className="text-sm font-semibold">Scan Fridge</span>
+            <span className="text-xs text-fresh-100">AI photo recognition</span>
           </Card>
         </Link>
         <Link to="/shopping">
           <Card className="flex flex-col items-center gap-2">
             <ShoppingCart size={28} className="text-fresh-600" />
-            <span className="text-sm font-semibold text-gray-900">购买清单</span>
-            <span className="text-xs text-gray-400">超市划线核销</span>
+            <span className="text-sm font-semibold text-gray-900">Shopping List</span>
+            <span className="text-xs text-gray-400">Check off at the store</span>
           </Card>
         </Link>
       </div>
@@ -65,11 +65,11 @@ export default function HomePage() {
       <Card className="mb-6 bg-gradient-to-r from-fresh-50 to-white">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs text-gray-400">当前库存</p>
-            <p className="text-2xl font-bold text-fresh-700">{inventory.length} 项</p>
+            <p className="text-xs text-gray-400">Current inventory</p>
+            <p className="text-2xl font-bold text-fresh-700">{inventory.length} items</p>
           </div>
           <Link to="/inventory" className="text-sm font-medium text-fresh-600">
-            查看全部 →
+            View all →
           </Link>
         </div>
       </Card>
@@ -78,11 +78,11 @@ export default function HomePage() {
         <Card className="mb-6 border border-fresh-200">
           <div className="flex items-center gap-2 text-xs text-fresh-600">
             <ChefHat size={14} />
-            已预约做饭
+            Scheduled meal
           </div>
           <p className="mt-1 font-semibold text-gray-900">{upcomingMeal.recipeName}</p>
           <p className="text-xs text-gray-400">
-            {new Date(upcomingMeal.scheduledDate).toLocaleDateString('zh-CN')}
+            {new Date(upcomingMeal.scheduledDate).toLocaleDateString('en-US')}
             {upcomingMeal.note && ` · ${upcomingMeal.note}`}
           </p>
         </Card>
@@ -92,17 +92,17 @@ export default function HomePage() {
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sparkles size={18} className="text-fresh-500" />
-            <h2 className="font-semibold text-gray-900">今日推荐菜谱</h2>
+            <h2 className="font-semibold text-gray-900">Today&apos;s picks</h2>
           </div>
           <Link to="/recipes" className="text-sm text-fresh-600">
-            全部 →
+            See all →
           </Link>
         </div>
         {inventory.length === 0 ? (
           <Card className="text-center">
-            <p className="text-sm text-gray-500">先扫描冰箱，AI 将为您推荐合适菜谱</p>
+            <p className="text-sm text-gray-500">Scan your fridge first — AI will suggest recipes</p>
             <Link to="/scan" className="mt-3 inline-block">
-              <Button size="sm">去扫描</Button>
+              <Button size="sm">Scan now</Button>
             </Link>
           </Card>
         ) : (
@@ -124,7 +124,7 @@ export default function HomePage() {
       <Modal
         open={!!expiryModal}
         onClose={() => setExpiryModal(null)}
-        title="优先处理"
+        title="Priority"
         footer={
           <div className="flex flex-col gap-2">
             <Button
@@ -134,7 +134,7 @@ export default function HomePage() {
                 navigate('/recipes')
               }}
             >
-              查看推荐菜谱
+              View recommended recipes
             </Button>
             <Button
               fullWidth
@@ -144,14 +144,14 @@ export default function HomePage() {
                 setExpiryModal(null)
               }}
             >
-              标记扔掉
+              Mark as waste
             </Button>
           </div>
         }
       >
         <p className="text-sm text-gray-600">
           <span className="font-medium text-gray-900">{expiryModal?.name}</span>{' '}
-          即将过期，建议优先烹饪消耗或及时清理。
+          is expiring soon — cook it first or discard it promptly.
         </p>
       </Modal>
     </div>

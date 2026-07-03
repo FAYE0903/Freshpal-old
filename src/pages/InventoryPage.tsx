@@ -19,13 +19,13 @@ export default function InventoryPage() {
     <div className="page-container">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">冰箱库存</h1>
-          <p className="text-sm text-gray-500">共 {inventory.length} 项食材</p>
+          <h1 className="text-xl font-bold text-gray-900">Fridge inventory</h1>
+          <p className="text-sm text-gray-500">{inventory.length} items total</p>
         </div>
         <Link to="/scan">
           <Button size="sm">
             <Camera size={16} />
-            扫描
+            Scan
           </Button>
         </Link>
       </div>
@@ -35,9 +35,9 @@ export default function InventoryPage() {
           <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-fresh-50">
             <Package size={32} className="text-fresh-400" />
           </div>
-          <p className="text-sm text-gray-500">库存为空，扫描冰箱开始管理</p>
+          <p className="text-sm text-gray-500">Inventory is empty — scan your fridge to get started</p>
           <Link to="/scan" className="mt-4">
-            <Button>扫描冰箱</Button>
+            <Button>Scan fridge</Button>
           </Link>
         </div>
       ) : (

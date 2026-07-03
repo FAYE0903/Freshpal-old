@@ -2,11 +2,11 @@ import { BarChart3, ChefHat, Home, Refrigerator, ShoppingCart } from 'lucide-rea
 import { NavLink } from 'react-router-dom'
 
 const tabs = [
-  { to: '/', icon: Home, label: '首页' },
-  { to: '/inventory', icon: Refrigerator, label: '库存' },
-  { to: '/recipes', icon: ChefHat, label: '菜谱' },
-  { to: '/shopping', icon: ShoppingCart, label: '清单' },
-  { to: '/report', icon: BarChart3, label: '报告' },
+  { to: '/', icon: Home, label: 'Home' },
+  { to: '/inventory', icon: Refrigerator, label: 'Inventory' },
+  { to: '/recipes', icon: ChefHat, label: 'Recipes' },
+  { to: '/shopping', icon: ShoppingCart, label: 'List' },
+  { to: '/report', icon: BarChart3, label: 'Report' },
 ]
 
 export default function BottomNav() {
