@@ -5,7 +5,6 @@ import { useApp } from '../context/AppContext'
 import type { InventoryItem } from '../types'
 import InventoryItemCard from '../components/inventory/InventoryItemCard'
 import WasteReasonModal from '../components/inventory/WasteReasonModal'
-import Button from '../components/ui/Button'
 
 export default function InventoryPage() {
   const { inventory, editInventoryItem, deleteInventoryItem, markAsWaste } = useApp()
@@ -19,25 +18,25 @@ export default function InventoryPage() {
     <div className="page-container">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Fridge inventory</h1>
-          <p className="text-sm text-gray-500">{inventory.length} items total</p>
+          <h1 className="md-headline-small text-md-on-surface">Fridge inventory</h1>
+          <p className="md-body-medium text-md-on-surface-variant">{inventory.length} items total</p>
         </div>
-        <Link to="/scan">
-          <Button size="sm">
-            <Camera size={16} />
-            Scan
-          </Button>
+        <Link to="/scan" className="md-filled-button">
+          <Camera size={16} />
+          Scan
         </Link>
       </div>
 
       {inventory.length === 0 ? (
-        <div className="flex flex-col items-center py-16 text-center">
-          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-fresh-50">
-            <Package size={32} className="text-fresh-400" />
+        <div className="md-surface-card flex flex-col items-center py-16 text-center">
+          <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-md-primary-container">
+            <Package size={32} className="text-md-on-primary-container" />
           </div>
-          <p className="text-sm text-gray-500">Inventory is empty — scan your fridge to get started</p>
-          <Link to="/scan" className="mt-4">
-            <Button>Scan fridge</Button>
+          <p className="md-body-medium text-md-on-surface-variant">
+            Inventory is empty — scan your fridge to get started
+          </p>
+          <Link to="/scan" className="mt-4 md-filled-button">
+            Scan fridge
           </Link>
         </div>
       ) : (

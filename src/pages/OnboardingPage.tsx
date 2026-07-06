@@ -3,7 +3,6 @@ import { ChevronRight, Leaf, Users } from 'lucide-react'
 import { useApp } from '../context/AppContext'
 import type { CoreNeed, TastePreference } from '../types'
 import { CORE_NEED_LABELS, TASTE_LABELS } from '../types'
-import Button from '../components/ui/Button'
 
 const tasteOptions: TastePreference[] = ['light', 'spicy', 'sweet', 'savory']
 const needOptions: CoreNeed[] = ['save_money', 'nutrition', 'quick_meal', 'variety']
@@ -32,14 +31,16 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="flex min-h-full flex-col bg-gradient-to-b from-fresh-50 to-white">
-      <div className="page-container flex min-h-full flex-1 flex-col pt-8 pb-8">
+    <div className="flex min-h-dvh flex-col bg-[var(--md-sys-color-surface)]">
+      <div className="page-container flex min-h-dvh flex-1 flex-col pt-8 pb-8">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-fresh-600 shadow-float">
-            <Leaf className="text-white" size={32} />
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-md-primary-container shadow-float">
+            <Leaf className="text-md-on-primary-container" size={32} />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Fresh Pal</h1>
-          <p className="mt-2 text-sm text-gray-500">Smart household food management</p>
+          <h1 className="md-headline-small text-md-on-surface">Fresh Pal</h1>
+          <p className="mt-2 md-body-medium text-md-on-surface-variant">
+            Smart household food management
+          </p>
         </div>
 
         <div className="mb-6 flex justify-center gap-2">
@@ -48,7 +49,9 @@ export default function OnboardingPage() {
               key={i}
               className={[
                 'h-1.5 rounded-full transition-all',
-                i === step ? 'w-8 bg-fresh-500' : 'w-4 bg-gray-200',
+                i === step
+                  ? 'w-8 bg-[var(--md-sys-color-primary)]'
+                  : 'w-4 bg-[var(--md-sys-color-outline-variant)]',
               ].join(' ')}
             />
           ))}
@@ -56,29 +59,31 @@ export default function OnboardingPage() {
 
         {step === 0 && (
           <div className="animate-fade-up flex flex-1 flex-col">
-            <h2 className="mb-2 text-lg font-semibold">Household size</h2>
-            <p className="mb-6 text-sm text-gray-500">Helps us estimate the right grocery amounts</p>
+            <h2 className="mb-2 md-title-small text-md-on-surface">Household size</h2>
+            <p className="mb-6 md-body-medium text-md-on-surface-variant">
+              Helps us estimate the right grocery amounts
+            </p>
             <div className="flex items-center justify-center gap-6">
               <button
                 type="button"
                 onClick={() => setHouseholdSize(Math.max(1, householdSize - 1))}
-                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-fresh-200 text-xl font-bold text-fresh-600"
+                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--md-sys-color-outline-variant)] text-xl font-bold text-md-primary"
               >
                 −
               </button>
               <div className="text-center">
-                <span className="text-5xl font-bold text-fresh-600">{householdSize}</span>
-                <p className="mt-1 text-sm text-gray-400">people</p>
+                <span className="text-5xl font-bold text-md-primary">{householdSize}</span>
+                <p className="mt-1 md-body-small text-md-on-surface-variant">people</p>
               </div>
               <button
                 type="button"
                 onClick={() => setHouseholdSize(Math.min(8, householdSize + 1))}
-                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-fresh-200 text-xl font-bold text-fresh-600"
+                className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[var(--md-sys-color-outline-variant)] text-xl font-bold text-md-primary"
               >
                 +
               </button>
             </div>
-            <div className="mt-8 flex items-center justify-center gap-2 text-sm text-gray-400">
+            <div className="mt-8 flex items-center justify-center gap-2 md-body-small text-md-on-surface-variant">
               <Users size={16} />
               <span>Household of {householdSize}</span>
             </div>
@@ -87,8 +92,10 @@ export default function OnboardingPage() {
 
         {step === 1 && (
           <div className="animate-fade-up flex flex-1 flex-col">
-            <h2 className="mb-2 text-lg font-semibold">Taste preferences</h2>
-            <p className="mb-6 text-sm text-gray-500">Select all that apply — AI uses these for recipe picks</p>
+            <h2 className="mb-2 md-title-small text-md-on-surface">Taste preferences</h2>
+            <p className="mb-6 md-body-medium text-md-on-surface-variant">
+              Select all that apply — AI uses these for recipe picks
+            </p>
             <div className="grid grid-cols-2 gap-3">
               {tasteOptions.map((t) => (
                 <button
@@ -96,10 +103,10 @@ export default function OnboardingPage() {
                   type="button"
                   onClick={() => toggleTaste(t)}
                   className={[
-                    'rounded-2xl border-2 px-4 py-4 text-sm font-medium transition-colors',
+                    'rounded-[var(--md-sys-shape-corner-large)] border-2 px-4 py-4 md-label-large transition-colors',
                     tastePreferences.includes(t)
-                      ? 'border-fresh-500 bg-fresh-50 text-fresh-700'
-                      : 'border-gray-200 bg-white text-gray-600',
+                      ? 'border-[var(--md-sys-color-primary)] bg-md-primary-container text-md-on-primary-container'
+                      : 'border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] text-md-on-surface-variant',
                   ].join(' ')}
                 >
                   {TASTE_LABELS[t]}
@@ -111,8 +118,10 @@ export default function OnboardingPage() {
 
         {step === 2 && (
           <div className="animate-fade-up flex flex-1 flex-col">
-            <h2 className="mb-2 text-lg font-semibold">What matters most?</h2>
-            <p className="mb-6 text-sm text-gray-500">What do you want Fresh Pal to help you with?</p>
+            <h2 className="mb-2 md-title-small text-md-on-surface">What matters most?</h2>
+            <p className="mb-6 md-body-medium text-md-on-surface-variant">
+              What do you want Fresh Pal to help you with?
+            </p>
             <div className="flex flex-col gap-3">
               {needOptions.map((n) => (
                 <button
@@ -120,16 +129,14 @@ export default function OnboardingPage() {
                   type="button"
                   onClick={() => toggleNeed(n)}
                   className={[
-                    'flex items-center justify-between rounded-2xl border-2 px-4 py-4 text-left text-sm font-medium transition-colors',
+                    'flex items-center justify-between rounded-[var(--md-sys-shape-corner-large)] border-2 px-4 py-4 text-left md-label-large transition-colors',
                     coreNeeds.includes(n)
-                      ? 'border-fresh-500 bg-fresh-50 text-fresh-700'
-                      : 'border-gray-200 bg-white text-gray-600',
+                      ? 'border-[var(--md-sys-color-primary)] bg-md-primary-container text-md-on-primary-container'
+                      : 'border-[var(--md-sys-color-outline-variant)] bg-[var(--md-sys-color-surface-container-low)] text-md-on-surface-variant',
                   ].join(' ')}
                 >
                   {CORE_NEED_LABELS[n]}
-                  {coreNeeds.includes(n) && (
-                    <span className="text-fresh-500">✓</span>
-                  )}
+                  {coreNeeds.includes(n) && <span>✓</span>}
                 </button>
               ))}
             </div>
@@ -138,24 +145,24 @@ export default function OnboardingPage() {
 
         <div className="mt-auto pt-6">
           {step < 2 ? (
-            <Button
-              fullWidth
-              size="lg"
+            <button
+              type="button"
+              className="md-filled-button md-filled-button--large w-full"
               onClick={() => setStep(step + 1)}
               disabled={step === 1 && tastePreferences.length === 0}
             >
               Next
               <ChevronRight size={18} />
-            </Button>
+            </button>
           ) : (
-            <Button
-              fullWidth
-              size="lg"
+            <button
+              type="button"
+              className="md-filled-button md-filled-button--large w-full"
               onClick={handleFinish}
               disabled={coreNeeds.length === 0}
             >
               Get started
-            </Button>
+            </button>
           )}
         </div>
       </div>

@@ -1,34 +1,33 @@
-import { BarChart3, ChefHat, Home, Refrigerator, ShoppingCart } from 'lucide-react'
+import { BarChart3, Home, Refrigerator } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
-const tabs = [
-  { to: '/', icon: Home, label: 'Home' },
-  { to: '/inventory', icon: Refrigerator, label: 'Inventory' },
-  { to: '/recipes', icon: ChefHat, label: 'Recipes' },
-  { to: '/shopping', icon: ShoppingCart, label: 'List' },
-  { to: '/report', icon: BarChart3, label: 'Report' },
-]
+const destinations = [
+  { to: '/', icon: Home, label: 'Home', end: true },
+  { to: '/inventory', icon: Refrigerator, label: 'Inventory', end: false },
+  { to: '/analytics', icon: BarChart3, label: 'Analytics', end: false },
+] as const
 
+/** Material Design 3 bottom Navigation Bar — 3 primary destinations. */
 export default function BottomNav() {
   return (
-    <nav className="app-bottom-nav">
-      <div className="app-bottom-nav-inner">
-        {tabs.map(({ to, icon: Icon, label }) => (
+    <nav className="md-navigation-bar" aria-label="Main navigation">
+      <div className="md-navigation-bar__inner">
+        {destinations.map(({ to, icon: Icon, label, end }) => (
           <NavLink
             key={to}
             to={to}
-            end={to === '/'}
+            end={end}
             className={({ isActive }) =>
-              [
-                'flex min-w-[56px] flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[10px] transition-colors active:scale-95',
-                isActive ? 'font-semibold text-fresh-600' : 'text-gray-400',
-              ].join(' ')
+              ['md-navigation-tab', isActive ? 'md-navigation-tab--active' : ''].join(' ')
             }
           >
             {({ isActive }) => (
               <>
-                <Icon size={22} strokeWidth={isActive ? 2.5 : 2} />
-                <span>{label}</span>
+                <span className="md-navigation-tab__indicator" aria-hidden />
+                <span className="md-navigation-tab__icon" aria-hidden>
+                  <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />
+                </span>
+                <span className="md-navigation-tab__label">{label}</span>
               </>
             )}
           </NavLink>
